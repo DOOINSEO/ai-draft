@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+pymysql
+chromadb
+FlagEmbedding
+google-genai

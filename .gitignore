@@ -1,0 +1,15 @@
+.idea/
+*.iml
+
+# Local environment and private data
+ai-draft-server/.env
+ai-draft-server/app/data/reference_documents.json
+ai-draft-server/app/data/cache_answers.json
+ai-draft-server/app/data/chroma_db/
+
+# Generated report artifacts
+build_final_report.py
+build_final_report_compact.py
+final-report-render/
+*.png
+*.docx
