@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# AI Draft Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+반복 민원·상담 AI 자동응답 시스템의 React 프론트엔드입니다.
 
-## Available Scripts
+문의 등록자와 답변자의 화면을 분리하여, 사용자는 문의를 등록하고 답변자는 등록된 문의를 확인한 뒤 AI 답변 초안을 생성·수정·저장할 수 있도록 구성했습니다.
 
-In the project directory, you can run:
+## 주요 기능
 
-### `npm start`
+- 문의 등록자 화면
+  - 작성자, 제목, 문의 내용 입력
+  - 문의 등록
+  - 문의 번호를 통한 처리 상태 및 최종 답변 조회
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- 답변자 화면
+  - 등록된 문의 목록 조회
+  - 문의 상세 내용 확인
+  - 기존 유사 답변 조회
+  - AI 답변 초안 생성
+  - 최종 답변 저장
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 실행 방법
 
-### `npm test`
+프론트엔드 폴더로 이동합니다.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+cd ai-draft-frontend
+```
 
-### `npm run build`
+의존성을 설치합니다.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+개발 서버를 실행합니다.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+브라우저에서 아래 주소로 접속합니다.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```text
+http://localhost:3000
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 백엔드 연결
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`package.json`에 아래 proxy 설정이 포함되어 있어 개발 환경에서는 FastAPI 서버로 API 요청이 전달됩니다.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```json
+"proxy": "http://127.0.0.1:8000"
+```
 
-## Learn More
+따라서 프론트엔드 기능을 정상적으로 사용하려면 백엔드 서버가 `http://127.0.0.1:8000`에서 실행 중이어야 합니다.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 화면 역할
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `/ask`: 문의 등록자 화면
+- `/admin`: 답변자 화면
 
-### Code Splitting
+계정 인증과 권한 관리는 구현 범위에서 제외했으며, 화면 역할 분리를 통해 실제 사용 흐름을 표현했습니다.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 사용 기술
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- React
+- JavaScript
+- HTML/CSS
+- Create React App
